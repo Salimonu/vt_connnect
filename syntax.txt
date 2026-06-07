@@ -1,0 +1,4 @@
+script to generate secret key for django projects.
+
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+django-insecure-new_secret_key
