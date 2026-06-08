@@ -27,6 +27,23 @@ ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 # Application definition
 
 INSTALLED_APPS = [
+    # My apps.
+    'api',
+    'beneficiaries',
+    'core',
+    'dashboards',
+    'payments',
+    'services',
+    'transactions',
+    'users',
+    'wallets',
+
+    # Third-Party apps.
+    'django_browser_reload',
+    'tailwind',
+    'tailwind_vt_connect',
+
+    # Default apps.
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -43,6 +60,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'django_browser_reload.middleware.BrowserReloadMiddleware',
 ]
 
 ROOT_URLCONF = 'vt_connect.urls'
@@ -111,3 +129,13 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+AUTH_USER_MODEL = 'users.MyUser'
+
+TAILWIND_APP_NAME = 'tailwind_vt_connect'
+
+LOGIN_REDIRECT_URL = "dashboards:dashboard" 
+
+LOGIN_URL = "core:login"
+
+LOGOUT_REDIRECT_URL = "core:index"

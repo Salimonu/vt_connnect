@@ -1,3 +1,25 @@
 from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
+from .models import MyUser
 
-# Register your models here.
+# class MyUserAdmin(UserAdmin):
+#     fieldsets = UserAdmin.fieldsets + (
+#         ('Custom fields', {'fields': ('role',)}),
+#     )
+
+#     add_fieldsets = UserAdmin.add_fieldsets + (
+#         ('Custom fields', {'fields': ('role',)}),
+#     )
+
+# admin.site.register(MyUser, MyUserAdmin)
+
+
+@admin.register(MyUser)
+class MyUserAdmin(UserAdmin):
+    fieldsets = UserAdmin.fieldsets + (
+        ('Custom fields', {'fields': ('is_merchant',)}),
+    )
+
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        ('Custom fields', {'fields': ('is_merchant',)}),
+    )

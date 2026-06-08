@@ -1,0 +1,28 @@
+{% extends "core/base.html" %} 
+
+{% block title %}Login{% endblock %} 
+
+{% block content %}
+
+<div class="p-20 bg-gray-200">
+<p class="text-4xl font-semibold mb-6">Welcome!</p>
+<h1 class="text-4xl font-semibold mb-6">Pls, log in</h1>
+
+{%if form.errors%}
+    <p class="text-3xl text-red-600">Your username and password didn't match. Please, try again.</p>
+{%endif%}
+
+    <form action="{% url 'core:login' %}" method="POST">
+        {% csrf_token %}
+        {{form.as_p}}
+    
+        <button name="submit">Log in<button>
+                
+        {% comment %} <input type="hidden" name="next" value="{% url 'dashboards:index'%}" /> {% endcomment %}
+    </form>
+</div>
+
+
+
+
+{% endblock %}

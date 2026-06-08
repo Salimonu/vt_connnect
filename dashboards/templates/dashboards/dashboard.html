@@ -1,0 +1,18 @@
+{% extends "core/base.html" %} 
+
+{% block title %}My dashboard{% endblock %} 
+
+{% block content %}
+
+
+<div class="flex justify-between items-center px-8 py-4 bg-purple-800">
+  <h1 class="text-3xl text-white">My Dashboard</h1>
+  
+</div>
+
+<h1 class="px-8 py-4 text-3xl">Welcome {{request.user.username}}</h1>
+
+
+
+
+{% endblock %}

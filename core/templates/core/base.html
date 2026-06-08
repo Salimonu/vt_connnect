@@ -1,0 +1,56 @@
+{% load tailwind_tags %}
+{% tailwind_css %}
+{% comment %} {% load static %} {% endcomment %}
+{% comment %} {% load django_browser_reload %} {% endcomment %}
+
+<!doctype html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>VTConnect: {% block title %}{% endblock %}</title>
+    
+    <meta
+      name="description"
+      content="Virtual Top Up (VTU) website to buy airtime, data and pay utility bills."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {% comment %} <link rel="stylesheet" href="{% static 'css/output.css' %}" /> {% endcomment %}
+  </head>
+  <body>
+    <div class="flex justify-between items-center bg-amber-200 px-4 py-2">
+      <div class="uppercase text-amber-600 text-2xl px-4 py-1 rounded-lg font-bold">vtconnect</div>
+      <p class="font-semibold text-red-600 text-xl bg-white px-4 py-1 rounded-lg uppercase">stop guessing!!!</p>
+      <div class="flex gap-4 items-center">
+
+        {%if user.is_authenticated%}
+        <p class="text-xl">Hello, {{user.username}}</p>
+        <form action="{% url 'core:logout' %}" method="post" class="inline cursor-pointer">
+          {% csrf_token %}
+          <button
+            type="submit"
+            class="cursor-pointer px-4 py-1 bg-amber-500 text-white text-xl rounded-lg font-semibold">
+            Logout
+          </button>
+        </form>
+      
+        {%else%}
+        <a href="{% url 'core:login' %}" class="px-4 py-1 bg-amber-500 text-white text-xl rounded-lg font-semibold">login</a>
+        <a href="{% url 'core:signup' %}" class="px-4 py-1 bg-amber-500 text-white text-xl rounded-lg font-semibold">sign up</a>
+        {%endif%}
+
+        {% comment %} <a href="{% url 'patients:dashboard' %}" class="px-4 py-1 bg-amber-500 text-white text-xl rounded-lg font-semibold">dashboard</a> {% endcomment %}
+        
+      </div>
+    </div>
+    {% block content %}{% endblock %}
+    <div class="px-4 py-2 bg-purple-200 text-xl text-center fixed bottom-0 left-0 w-full">
+        a platform for remote monitoring of chemotherapy adverse events </br>
+        copyright @2026
+    </div>
+    <script src="" async defer></script> 
+     
+    {% comment %} {% django_browser_reload_script %} {% endcomment %}
+  </body>
+</html>
